@@ -14,9 +14,9 @@ This repository documents my coursework, 12 hands-on laboratory exercises, and t
 
 ```text
 ITAI-2374-Robot-Operating-Systems/
-├── projects/
-│   ├── watchdog-patrol/          # Autonomous hallway navigation, ArUco & telemetry
-│   └── pidog-cup-game/           # Vision-guided shell game & ball tracking
+├── Projects/
+│   ├── Watchdog-Patrol/          # Autonomous hallway navigation, ArUco & telemetry
+│   └── Pidog-Cup-Game/           # Vision-guided shell game & ball tracking
 └── README.md
 ```
 
