@@ -14,19 +14,6 @@ This repository documents my coursework, 12 hands-on laboratory exercises, and t
 
 ```text
 ITAI-2374-Robot-Operating-Systems/
-├── labs/
-│   ├── lab-01-robotics-hardware-software-intro/
-│   ├── lab-02-assembling-calibrating-pidog/
-│   ├── lab-03-foundational-motion-control-part-1/
-│   ├── lab-04-motion-control-sensors-lights-part-2/
-│   ├── lab-05-sensor-driven-behavior-remote-control-part-1/
-│   ├── lab-06-sensor-driven-behavior-web-apps-part-2/
-│   ├── lab-07-balance-recovery-motion-refinement/
-│   ├── lab-08-computer-vision-fundamentals/
-│   ├── lab-09-vision-guided-behavior-face-tracking/
-│   ├── lab-10-autonomous-navigation-multi-sensor-fusion/
-│   ├── lab-11-voice-interaction-speech-processing/
-│   └── lab-12-llm-agent-integration-natural-language/
 ├── projects/
 │   ├── watchdog-patrol/          # Autonomous hallway navigation, ArUco & telemetry
 │   └── pidog-cup-game/           # Vision-guided shell game & ball tracking
