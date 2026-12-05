@@ -20,7 +20,8 @@ We kept the project as one self-contained Python program (`pidog_cup_game.py`) b
 | File | What it does |
 | :--- | :--- |
 | `pidog_cup_game.py` | The complete cup game program (vision tracking, voice commands, walking, and reactions). All color and distance settings are at the top. |
-| `PiDog_Cup_Game_Technical_Report.docx` | Detailed technical report covering the hardware, sensors, camera pipeline, and demo observations. |
+| `PiDog_Cup_Game_Technical_Report.pdf` | Detailed technical report covering the hardware, sensors, camera pipeline, and demo observations. |
+| `PiDog_Cup_Game_Summary.pdf` | The project highlight presentation for the PiDog Cup Game Program. |
 | `README.md` | Project overview, setup instructions, and how to run the game. |
 
 ## How it works
