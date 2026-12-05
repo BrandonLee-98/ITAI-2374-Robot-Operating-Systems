@@ -9,7 +9,7 @@ Final project for ITAI 2374 (Robot Operating Systems & Platform), Houston City C
 * Richard Fox
 * Brandon Matias
 
-**Report:** `PiDog_Cup_Game_Technical_Report.docx` · **Demo video:** [Watch live demo](https://drive.google.com/file/d/1P1zNa0neOT8rnreVYOp-BQlI2zKt8gq3/view?usp=drive_link)
+**Report:** `PiDog_Cup_Game_Technical_Report.pdf` · **Demo video:** [Watch live demo](https://drive.google.com/file/d/1P1zNa0neOT8rnreVYOp-BQlI2zKt8gq3/view?usp=drive_link)
 
 ## Why plain Python and not ROS 2
 
