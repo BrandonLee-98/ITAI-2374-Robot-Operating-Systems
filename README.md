@@ -1,4 +1,4 @@
-[⬅️ Back to Main AI Program Portfolio](https://github.com/BrandonLee-98/AI-Portfolio-Brandon-Matias)
+[⬅️ Back to Main AI Program Portfolio](https://www.google.com/search?q=https%3A%2F%2Fgithub.com%2FBrandonLee-98%2FAI-Portfolio-Brandon-Matias)
 
 # 🤖 ITAI 2374: Robot Operating Systems & Platform
 
@@ -16,7 +16,7 @@ This repository documents my coursework, 12 hands-on laboratory exercises, and t
 ITAI-2374-Robot-Operating-Systems/
 ├── Projects/
 │   ├── Watchdog-Patrol/          # Autonomous hallway navigation, ArUco & telemetry
-│   └── Pidog-Cup-Game/           # Vision-guided shell game & ball tracking
+│   └── Pidog-Cup-Game/           # Vision- and voice-guided shell game (pidog_cup_game.py)
 └── README.md
 ```
 
@@ -26,7 +26,7 @@ ITAI-2374-Robot-Operating-Systems/
 
 ### 1. Autonomous Hallway Navigation — *WatchDog Patrol*
 **Team 5:** Brandon Matias, Rich Fox, Sergio Sanchez  
-**Core Scripts:** `pidog_patrol.py`, `analyze_runs.py`
+**Core Scripts:** `pidog_patrol.py`, `analyze_runs.py` · **Demo Videos:** [Watch Demo #1](https://drive.google.com/file/d/1HQInOLHbA_uliXkJzhvaIkY9myN4iDoR/view?usp=sharing) · [Watch Demo #2](https://drive.google.com/file/d/1qw8s8pYTEk8JYlpDaW2m0q1NxXwKjsUE/view?usp=sharing)
 
 An autonomous out-and-back hallway patrol system operating entirely on-device without pre-built maps, GPS, or wheel encoders. Built around a deterministic **Sense → Decide → Act → Log** priority loop in Python so safety overrides (head-pat emergency stop and low-battery protection) execute ahead of navigation and vision tasks.
 
@@ -47,12 +47,16 @@ Across two days of hallway testing outside Room C145 (Stages A–C), raising the
 
 ---
 
-### 2. Interactive Vision Shell Game — *PiDog Cup Game*
-An interactive human-robot perception game in which PiDog watches a target ball placed beneath one of several opaque cups, tracks the cups as they are shuffled across the table, and indicates which cup hides the ball.
+### 2. Interactive Vision & Voice Shell Game — *PiDog Cup Game*
+**Group 5:** Sergio Sanchez, Richard Fox, Brandon Matias  
+**Core Script:** `pidog_cup_game.py` · **Technical Report:** `PiDog_Cup_Game_Technical_Report.docx` · **Demo Video:** [Watch Live Demo](https://www.google.com/search?q=https%3A%2F%2Fhoucomcol-my.sharepoint.com%2Fpersonal%2Fw216946844_student_hccs_edu%2F_layouts%2F15%2Fstream.aspx%3Fid%3D%252Fpersonal%252Fw216946844%255Fstudent%255Fhccs%255Fedu%252FDocuments%252FVID%255F20261118%255F215145934%252Emp4%26share%3DcQqnSox1CsZzQ5tbmBINDQGREgUDJzlWE%252DFSaxhmIORdjr2L5A%26e%3D4%253A9072bcf131204db0b29b14cb9524d24e%26nav%3DeyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0RpcmVjdCJ9fQ%26sharingS3%3Dtrue%26f)
 
-* **Target Locking & Motion Tracking:** Uses `vilib` and OpenCV color/contour tracking to lock onto the ball prior to occlusion and maintain spatial correspondence across cup swaps.
-* **Active Head Pan/Tilt Control:** Coordinates PiDog's neck servos to follow cup trajectories smoothly across the camera's field of view without losing frame alignment.
-* **Expressive Guess & Multi-Modal Feedback:** Points its head toward the selected cup and communicates its final guess using choreographed servo gestures (barking, tail wagging) and RGB chest light-strip cues.
+An interactive human–robot shell game where our PiDog V2 watches an orange peel ("ball") get covered by one of two blue plastic cups, tracks the winning cup through slow shuffles on the floor, walks up to its chosen cup, and verifies the result when lifted.
+
+* **6-State Game Manager (`CupGameController`):** Coordinates the round cleanly across `IDLE` → `WAIT_ORANGE` → `WAIT_COVER` → `TRACKING` → `REVEALING` → `CHECK_RESULT`, using `threading.Lock` to keep background vision and main-thread voice commands synchronized.
+* **Floor-Cropped HSV Vision & Occlusion Locking:** Crops out the top `35%` of each `640×480` `Vilib` frame to ignore classroom walls and chairs, applies Gaussian blur + morphological filtering for blue cups (`≥ 200 px`) and the orange peel (`≥ 60 px`), locks onto the closest cup when the peel disappears for `6` frames, and tracks it within a `220 px` radius.
+* **Ultrasonic-Guided Approach & Visual Steering:** Steers toward the tracked cup using horizontal frame offset (`±32%` deadzone) and stops smoothly via `dog.ultrasonic.read() <= 38.0 cm` so it doesn't knock the cup over.
+* **Voice I/O & Automated Result Verification:** Uses `speech_recognition` (`"Cup game"`, `"Where is the ball?"`, `"Stop"`) and serialized `espeak-ng` + `paplay` Bluetooth TTS (`tts_lock`), then pitches the head down (`-22°`) for up to `12 s` to wag its tail on a win or shake its head on a miss.
 
 ---
 
@@ -79,19 +83,19 @@ An interactive human-robot perception game in which PiDog watches a target ball 
 
 * **Compute & OS:** Raspberry Pi 5 running Raspberry Pi OS (64-bit), Python 3, Linux CLI / SSH.
 * **Robotics Middleware:** SunFounder `pidog`, `robot-hat` (v2.5.x), `vilib` camera & web streaming server.
-* **Computer Vision & AI:** OpenCV (`cv2`), ArUco Marker Detection, Haar Cascades, `Ollama` (`Gemma 3`), SpeechRecognition.
+* **Computer Vision & AI:** OpenCV (`cv2`), ArUco Marker Detection, Haar Cascades, `Ollama` (`Gemma 3`), `SpeechRecognition`, `espeak-ng`.
 
 ### Quick Start (On Raspberry Pi 5)
 ```bash
 # Clone and install core SunFounder dependencies
-git clone -b 2.5.x [https://github.com/sunfounder/robot-hat.git](https://github.com/sunfounder/robot-hat.git) --depth 1 && cd robot-hat && sudo python3 install.py
-git clone [https://github.com/sunfounder/vilib.git](https://github.com/sunfounder/vilib.git) --depth 1 && cd ~/vilib && sudo python3 install.py
-git clone -b dev [https://github.com/sunfounder/pidog.git](https://github.com/sunfounder/pidog.git) --depth 1 && cd ~/pidog && sudo pip3 install . --break-system-packages
+git clone -b 2.5.x https://github.com/sunfounder/robot-hat.git --depth 1 && cd robot-hat && sudo python3 install.py
+git clone https://github.com/sunfounder/vilib.git --depth 1 && cd ~/vilib && sudo python3 install.py
+git clone -b dev https://github.com/sunfounder/pidog.git --depth 1 && cd ~/pidog && sudo pip3 install . --break-system-packages
 ```
 
 ---
 
 ## 📫 Connect
-* **Main AI Portfolio:** [AI-Portfolio-Brandon-Matias](https://github.com/BrandonLee-98/AI-Portfolio-Brandon-Matias)
+* **Main AI Portfolio:** [AI-Portfolio-Brandon-Matias](https://www.google.com/search?q=https%3A%2F%2Fgithub.com%2FBrandonLee-98%2FAI-Portfolio-Brandon-Matias)
 * **Email:** [bmatias98@outlook.com](mailto:bmatias98@outlook.com)
-* **LinkedIn:** [linkedin.com/in/brandonmatias](https://www.linkedin.com/in/brandonmatias)
+* **LinkedIn:** [linkedin.com/in/brandonmatias](https://www.google.com/search?q=https%3A%2F%2Fwww.linkedin.com%2Fin%2Fbrandonmatias)
