@@ -49,7 +49,7 @@ Across two days of hallway testing outside Room C145 (Stages A–C), raising the
 
 ### 2. Interactive Vision & Voice Shell Game — *PiDog Cup Game*
 **Group 5:** Sergio Sanchez, Richard Fox, Brandon Matias  
-**Core Script:** `pidog_cup_game.py` · **Technical Report:** `PiDog_Cup_Game_Technical_Report.docx` · **Demo Video:** [Watch Live Demo](https://www.google.com/search?q=https%3A%2F%2Fhoucomcol-my.sharepoint.com%2Fpersonal%2Fw216946844_student_hccs_edu%2F_layouts%2F15%2Fstream.aspx%3Fid%3D%252Fpersonal%252Fw216946844%255Fstudent%255Fhccs%255Fedu%252FDocuments%252FVID%255F20261118%255F215145934%252Emp4%26share%3DcQqnSox1CsZzQ5tbmBINDQGREgUDJzlWE%252DFSaxhmIORdjr2L5A%26e%3D4%253A9072bcf131204db0b29b14cb9524d24e%26nav%3DeyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0RpcmVjdCJ9fQ%26sharingS3%3Dtrue%26f)
+**Core Script:** `pidog_cup_game.py` · **Technical Report:** `PiDog_Cup_Game_Technical_Report.docx` · **Demo Video:** [Watch Live Demo](https://drive.google.com/file/d/1P1zNa0neOT8rnreVYOp-BQlI2zKt8gq3/view?usp=sharing)
 
 An interactive human–robot shell game where our PiDog V2 watches an orange peel ("ball") get covered by one of two blue plastic cups, tracks the winning cup through slow shuffles on the floor, walks up to its chosen cup, and verifies the result when lifted.
 
